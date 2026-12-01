@@ -4,12 +4,10 @@ class Solution {
         int j = 0;
 
         while(i < s.length() && j < t.length()) {
-            while(i < s.length() && s.charAt(i) != t.charAt(j)) {
-                i++;
+            if(s.charAt(i) == t.charAt(j)) {
+                j++;
             }
-            if(i == s.length()) break;
             i++;
-            j++;
         }
         return t.length()-j;
     }
