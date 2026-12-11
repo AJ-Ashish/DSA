@@ -1,18 +1,33 @@
+// class Solution {
+//     public String removeStars(String s) {
+//         Stack<Character> st = new Stack<>();
+
+//         for(char c : s.toCharArray()) {
+//             if(c == '*') {
+//                 st.pop();
+//             }else {
+//                 st.push(c);
+//             }
+//         }
+//         StringBuilder result = new StringBuilder();
+//         while(!st.isEmpty()) {
+//             result.append(st.pop()); 
+//         }
+//         return result.reverse().toString();
+//     }
+// }
+
 class Solution {
     public String removeStars(String s) {
-        Stack<Character> st = new Stack<>();
+        StringBuilder sb = new StringBuilder();
 
         for(char c : s.toCharArray()) {
             if(c == '*') {
-                st.pop();
+                sb.deleteCharAt(sb.length()-1);
             }else {
-                st.push(c);
+                sb.append(c);
             }
         }
-        StringBuilder result = new StringBuilder();
-        while(!st.isEmpty()) {
-            result.append(st.pop()); 
-        }
-        return result.reverse().toString();
+        return sb.toString();
     }
 }
