@@ -6,35 +6,33 @@ class MyQueue {
         s1 = new Stack<>();
         s2 = new Stack<>();
     }
-    
+
+    // TC = O(1)
     public void push(int x) {
         s1.push(x);
     }
-    
+    // TC ->O(1) amortized
     public int pop() {
-        while(!s1.isEmpty()) {
-            s2.push(s1.pop());
+        if(s2.isEmpty()) {
+            while(!s1.isEmpty()) {
+                s2.push(s1.pop());
+            }
         }
-        int del = s2.pop();
-        while(!s2.isEmpty()) {
-            s1.push(s2.pop());
-        }
-        return del;
+        return s2.pop();
     }
-    
+    // TC ->O(1) amortized (because each element is transfered from s1 to s2 at most once )
     public int peek() {
-        while(!s1.isEmpty()) {
-            s2.push(s1.pop());
+        if(s2.isEmpty()) {
+            while(!s1.isEmpty()) {
+                s2.push(s1.pop());
+            }
         }
-        int val = s2.peek();
-        while(!s2.isEmpty()) {
-            s1.push(s2.pop());
-        }
-        return val;
+       
+        return s2.peek();
     }
     
     public boolean empty() {
-        return s1.isEmpty();
+        return s1.isEmpty() && s2.isEmpty();
     }
 }
 
