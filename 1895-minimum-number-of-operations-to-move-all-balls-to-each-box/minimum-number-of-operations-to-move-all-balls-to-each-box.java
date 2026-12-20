@@ -2,21 +2,27 @@ class Solution {
     public int[] minOperations(String boxes) {
         int n = boxes.length();
         int[] ans = new int[n];
+        // Left to Right
 
-        List<Integer> list = new ArrayList<>(); //index of 1 [2, 4, 5]
+        int cummVal = 0;
+        int cummValSum = 0;
         for(int i=0; i<n; i++) {
+            ans[i] += cummValSum;
             if(boxes.charAt(i) == '1') {
-                list.add(i);
+                cummVal++;
             }
+            cummValSum += cummVal;
         }
 
-        for(int i=0; i<n; i++) {
-            int operation = 0;
-            for(int j=0; j<list.size(); j++) {
-                if(list.get(j) == i) continue;
-                operation += (Math.abs(list.get(j)-i));
+        cummVal = 0;
+        cummValSum = 0;
+        // RIght to left 
+        for(int i=n-1; i>=0; i--) {
+            ans[i] += cummValSum;
+            if(boxes.charAt(i) == '1') {
+                cummVal++;
             }
-            ans[i] = operation;
+            cummValSum += cummVal;
         }
         return ans;
     }
